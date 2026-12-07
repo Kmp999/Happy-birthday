@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chúc Mừng Sinh Nhật Eiu! 🎂✨</title>
+
+  <!-- Open Graph Meta Tags hiển thị ảnh & tiêu đề đẹp khi gửi link qua Zalo / Messenger -->
+  <meta property="og:title" content="💌 Có một tấm thiệp sinh nhật đặc biệt gửi đến Eiu!" />
+  <meta property="og:description" content="Chạm để mở phong bì, bật nhạc và nhận lời chúc sinh nhật ngọt ngào nhất nhé ✨🎂" />
+  <meta property="og:image" content="anh-ky-niem.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b1120" />
+
+  <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Mặc định: Tông Xanh Đêm Sao (Midnight Starlight) */
+      --bg-gradient: radial-gradient(circle at 50% 20%, #1b2845 0%, #0d1323 55%, #060911 100%);
+      --env-body: linear-gradient(145deg, #16223b, #0e1628);
+      --env-flap: linear-gradient(180deg, #1f3052, #131d33);
+      --env-pocket: linear-gradient(160deg, #1a2844, #10182b);
+      --env-border: rgba(246, 211, 101, 0.38);
+      --accent-primary: #f6d365;
+      --accent-secondary: #fda085;
+      --card-bg: linear-gradient(165deg, rgba(22, 33, 58, 0.96) 0%, rgba(13, 20, 38, 0.98) 100%);
+      --card-border: rgba(246, 211, 101, 0.45);
+      --text-main: #f8fafc;
+      --text-soft: #cbd5e1;
+      --seal-bg: radial-gradient(circle at 30% 30%, #ff6b8b, #c9184a 70%, #800f2f 100%);
+      --seal-glow: rgba(255, 107, 139, 0.55);
+    }
+
+    body.theme-gold {
+      --bg-gradient: radial-gradient(circle at 50% 20%, #3b1d2a 0%, #1f0d15 55%, #0f0509 100%);
+      --env-body: linear-gradient(145deg, #4a2232, #2b111c);
+      --env-flap: linear-gradient(180deg, #5c2a3e, #361623);
+      --env-pocket: linear-gradient(160deg, #522537, #2e131e);
+      --env-border: rgba(251, 191, 36, 0.45);
+      --accent-primary: #fde68a;
+      --accent-secondary: #f59e0b;
+      --card-bg: linear-gradient(165deg, rgba(58, 25, 39, 0.96) 0%, rgba(32, 12, 21, 0.98) 100%);
+      --card-border: rgba(251, 191, 36, 0.5);
+      --text-main: #fffbeb;
+      --text-soft: #fde68a;
+      --seal-bg: radial-gradient(circle at 30% 30%, #fbbf24, #d97706 70%, #92400e 100%);
+      --seal-glow: rgba(251, 191, 36, 0.55);
+    }
+
+    body.theme-rose {
+      --bg-gradient: radial-gradient(circle at 50% 20%, #4a1936 0%, #260c1b 55%, #12050c 100%);
+      --env-body: linear-gradient(145deg, #591f41, #331024);
+      --env-flap: linear-gradient(180deg, #6e2750, #40142e);
+      --env-pocket: linear-gradient(160deg, #632248, #381128);
+      --env-border: rgba(244, 114, 182, 0.45);
+      --accent-primary: #fbcfe8;
+      --accent-secondary: #f472b6;
+      --card-bg: linear-gradient(165deg, rgba(66, 22, 48, 0.96) 0%, rgba(36, 11, 26, 0.98) 100%);
+      --card-border: rgba(244, 114, 182, 0.5);
+      --text-main: #fdf2f8;
+      --text-soft: #fbcfe8;
+      --seal-bg: radial-gradient(circle at 30% 30%, #f472b6, #db2777 70%, #9d174d 100%);
+      --seal-glow: rgba(244, 114, 182, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Canvas nền sao & pháo hoa */
+    #bg-canvas, #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #bg-canvas { z-index: 1; }
+    #fx-canvas { z-index: 50; }
+
+    /* Nút điều khiển âm thanh */
+    .audio-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 60;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--card-border);
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--accent-primary);
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .audio-btn:hover {
+      transform: scale(1.08);
+      background: rgba(30, 41, 59, 0.9);
+    }
+    .audio-btn.playing {
+      animation: spinDisc 6s linear infinite;
+      box-shadow: 0 0 18px rgba(246, 211, 101, 0.45);
+    }
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Khu vực sân khấu chính */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 560px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* ==================== PHONG BÌ 3D ==================== */
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      perspective: 1200px;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .envelope-wrapper.hidden {
+      opacity: 0;
+      transform: scale(0.85) translateY(30px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .envelope {
+      position: relative;
+      width: 320px;
+      height: 215px;
+      background: var(--env-body);
+      border-radius: 14px;
+      border: 1px solid var(--env-border);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 35px rgba(246, 211, 101, 0.15);
+      transform-style: preserve-3d;
+      animation: floatEnvelope 3.8s ease-in-out infinite;
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0px) rotateX(2deg); }
+      50% { transform: translateY(-10px) rotateX(-2deg); }
+    }
+
+    .envelope-letter-peek {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      height: 180px;
+      background: linear-gradient(180deg, #fffdf9, #f3e8d2);
+      border-radius: 10px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 24px;
+      color: #1e293b;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .envelope-letter-peek span {
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px;
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--env-pocket);
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      border-top: 1px solid var(--env-border);
+    }
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.25));
+      clip-path: polygon(0 100%, 50% 52%, 100% 100%);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 125px;
+      background: var(--env-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+      z-index: 4;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--seal-bg);
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.5),
+        0 0 25px var(--seal-glow),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #fff;
+      border: 2px dashed rgba(255, 255, 255, 0.45);
+      animation: pulseSeal 2s infinite ease-in-out;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 18px var(--seal-glow); }
+      50% { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 32px var(--seal-glow); }
+    }
+
+    .envelope.is-opening {
+      animation: none;
+    }
+    .envelope.is-opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope.is-opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.4);
+    }
+    .envelope.is-opening .envelope-letter-peek {
+      transform: translateY(-95px);
+    }
+
+    .tap-hint {
+      margin-top: 26px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: var(--accent-primary);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+      animation: fadePulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes fadePulse {
+      0%, 100% { opacity: 0.65; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    /* ==================== THIỆP CHÚC MỪNG CHÍNH ==================== */
+    .card-container {
+      width: 100%;
+      max-width: 490px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 24px;
+      padding: 34px 24px 28px;
+      position: relative;
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(246, 211, 101, 0.12),
+        inset 0 0 30px rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      transform: translateY(40px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      display: none;
+    }
+
+    .card-container.visible {
+      display: block;
+    }
+
+    .card-container.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      color: var(--accent-primary);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .corner-tl { top: 12px; left: 12px; }
+    .corner-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+    .corner-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+    .corner-br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+
+    .card-badge {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+      opacity: 0.9;
+    }
+
+    .card-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 42px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      background: linear-gradient(90deg, var(--accent-primary), #fff6d6, var(--accent-secondary), var(--accent-primary));
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 4s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 220% center; }
+    }
+
+    /* ==================== KHUNG ẢNH KỶ NIỆM ==================== */
+    .photo-frame {
+      margin: 0 auto 20px;
+      max-width: 310px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+      border: 1.5px solid var(--card-border);
+      border-radius: 18px;
+      padding: 10px 10px 12px;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.5),
+        0 0 22px rgba(246, 211, 101, 0.16);
+      transform: rotate(-1.2deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+
+    .photo-frame:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(246, 211, 101, 0.28);
+    }
+
+    .photo-inner {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.6);
+      position: relative;
+    }
+
+    .photo-inner img {
+      display: block;
+      width: 100%;
+      max-height: 270px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .photo-caption {
+      margin-top: 9px;
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 20px;
+      color: var(--accent-primary);
+      letter-spacing: 0.4px;
+    }
+
+    /* ==================== BÁNH KEM TƯƠNG TÁC ==================== */
+    .cake-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 6px 0 18px;
+    }
+
+    .cake {
+      position: relative;
+      width: 124px;
+      height: 86px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .candles {
+      display: flex;
+      gap: 15px;
+      margin-bottom: -2px;
+      z-index: 3;
+    }
+
+    .candle {
+      width: 8px;
+      height: 24px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 4px,
+        var(--accent-secondary) 4px,
+        var(--accent-secondary) 8px
+      );
+      position: relative;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .flame {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 15px;
+      background: radial-gradient(ellipse at bottom, #fff 15%, #fde047 55%, #f97316 95%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 12px #fde047, 0 0 24px #f97316;
+      animation: flicker 0.9s infinite alternate ease-in-out;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      animation: none;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(226, 232, 240, 0.7);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.rise {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-20%, -36px) scale(2.4); }
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      50% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); }
+      100% { transform: translateX(-50%) scale(0.95, 1.06) rotate(-1deg); }
+    }
+
+    .cake-top {
+      width: 92px;
+      height: 22px;
+      background: linear-gradient(180deg, #fff1f2, #fecdd3);
+      border-radius: 12px 12px 4px 4px;
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 -3px 6px rgba(244, 63, 94, 0.25);
+    }
+    .cake-top::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 6px;
+      right: 6px;
+      height: 10px;
+      background: radial-gradient(circle, #fecdd3 55%, transparent 56%);
+      background-size: 16px 12px;
+    }
+
+    .cake-bottom {
+      width: 112px;
+      height: 30px;
+      background: linear-gradient(180deg, #fda4af, #e11d48);
+      border-radius: 6px 6px 12px 12px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .cake-plate {
+      width: 136px;
+      height: 7px;
+      background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+      border-radius: 50%;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    .blow-btn {
+      margin-top: 10px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent-primary);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+    .blow-btn:hover {
+      background: rgba(246, 211, 101, 0.18);
+      transform: translateY(-2px);
+    }
+
+    /* ==================== NỘI DUNG LỜI CHÚC ==================== */
+    .message-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+    }
+
+    .recipient-line {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 8px;
+    }
+
+    .message-text {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--text-main);
+      font-weight: 500;
+      white-space: pre-line;
+    }
+
+    .sender-line {
+      margin-top: 14px;
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--accent-primary);
+    }
+
+    @media (max-width: 420px) {
+      .card-container {
+        padding: 28px 18px 22px;
+      }
+      .card-title {
+        font-size: 36px;
+      }
+      .photo-frame {
+        max-width: 270px;
+      }
+      .photo-inner img {
+        max-height: 235px;
+      }
+      .message-text {
+        font-size: 14.8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nền sao lấp lánh & Pháo hoa -->
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- File nhạc MP3 riêng (đặt file nhac-sinh-nhat.mp3 cùng thư mục với index.html) -->
+  <audio id="bgMusic" src="nhac-sinh-nhat.mp3" loop preload="auto"></audio>
+
+  <!-- Nút bật/tắt nhạc -->
+  <button class="audio-btn" id="audioToggle" title="Bật/Tắt nhạc sinh nhật" aria-label="Bật hoặc tắt nhạc">🔊</button>
+
+  <main class="stage">
+    <!-- Màn 1: Phong bì 3D -->
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-letter-peek">
+          <span>Happy Birthday ✨</span>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+      <div class="tap-hint">✨ Chạm vào phong bì để mở thiệp ✨</div>
+    </div>
+
+    <!-- Màn 2: Thiệp chúc mừng bên trong -->
+    <section class="card-container" id="cardContainer">
+      <!-- Hoa văn 4 góc -->
+      <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none">
+        <path d="M4 60V24C4 12.954 12.954 4 24 4H60" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 52V26C12 18.268 18.268 12 26 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="24" cy="24" r="3" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none">
+        <path d="M4 60V24C4 12.954 12.954 4 24 4H60" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 52V26C12 18.268 18.268 12 26 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="24" cy="24" r="3" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none">
+        <path d="M4 60V24C4 12.954 12.954 4 24 4H60" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 52V26C12 18.268 18.268 12 26 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="24" cy="24" r="3" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none">
+        <path d="M4 60V24C4 12.954 12.954 4 24 4H60" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 52V26C12 18.268 18.268 12 26 12H52" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="24" cy="24" r="3" fill="currentColor"/>
+      </svg>
+
+      <div class="card-badge">Special Birthday Wishes</div>
+      <h1 class="card-title">Happy Birthday!</h1>
+
+      <!-- Khung ảnh kỷ niệm (đặt file anh-ky-niem.jpg cùng thư mục với index.html) -->
+      <div class="photo-frame" id="photoFrame" title="Chạm vào ảnh để thả tim ✨">
+        <div class="photo-inner">
+          <img id="cardPhoto" src="anh-ky-niem.jpg" alt="Kỷ niệm của tụi mình" />
+        </div>
+        <div class="photo-caption" id="photoCaption">✨ Thùy Changg ✨</div>
+      </div>
+
+      <!-- Bánh kem tương tác thổi nến -->
+      <div class="cake-section">
+        <div class="cake" id="cakeTrigger" title="Chạm để thổi nến">
+          <div class="candles">
+            <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+            <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+            <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+        <button class="blow-btn" id="blowBtn">🎂 Thổi nến 🎂</button>
+      </div>
+
+      <!-- Lời chúc -->
+      <div class="message-box">
+        <div class="recipient-line" id="recipientDisplay">Eiu ơi,</div>
+        <p class="message-text" id="messageDisplay">Chúc mừng sinh nhật eiu nha. Mong eiu tuổi mới luôn khỏe mạnh, ngày càng xinh đẹp, dịu dàng và rạng rỡ nè. Chúc eiu ngày nào cũng vui vẻ, bình yên, làm gì cũng thuận lợi, may mắn và luôn thành công với mọi dự định của mình. Chúc eiu những gì tốt đẹp nhất nhaa 😘</p>
+        <div class="sender-line" id="senderDisplay">😘😘😘 From KMP with luv 😘😘😘</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== 1. CẤU HÌNH NỘI DUNG, ẢNH & NHẠC ====================
+    const params = new URLSearchParams(window.location.search);
+    const defaultData = {
+      to: 'Thùy Changg ơi,',
+      msg: 'Chúc mừng sinh nhật eiu nha. Mong eiu tuổi mới luôn khỏe mạnh, ngày càng xinh đẹp, dịu dàng và rạng rỡ nè. Chúc eiu ngày nào cũng vui vẻ, bình yên, làm gì cũng thuận lợi, may mắn và luôn thành công với mọi dự định của mình. Chúc eiu những gì tốt đẹp nhất nhaa 😘',
+      from: '😘😘😘 From KMP with luv 😘😘😘',
+      caption: '✨ Thùy Changg ✨',
+      img: 'anh-ky-niem.jpg',
+      music: 'nhac-sinh-nhat.mp3',
+      theme: 'midnight'
+    };
+
+    const cardData = {
+      to: params.get('to') || defaultData.to,
+      msg: params.get('msg') || defaultData.msg,
+      from: params.get('from') || defaultData.from,
+      caption: params.get('caption') || defaultData.caption,
+      img: params.get('img') || defaultData.img,
+      music: params.get('music') || defaultData.music,
+      theme: params.get('theme') || defaultData.theme
+    };
+
+    if (cardData.theme === 'gold') document.body.classList.add('theme-gold');
+    if (cardData.theme === 'rose') document.body.classList.add('theme-rose');
+
+    document.getElementById('recipientDisplay').textContent = cardData.to;
+    document.getElementById('messageDisplay').textContent = cardData.msg;
+    document.getElementById('senderDisplay').textContent = cardData.from;
+    document.getElementById('photoCaption').textContent = cardData.caption;
+
+    // Xử lý hiển thị ảnh (tự ẩn khung nếu chưa upload file ảnh để không bị lỗi icon vỡ)
+    const photoFrame = document.getElementById('photoFrame');
+    const cardPhoto = document.getElementById('cardPhoto');
+    cardPhoto.src = cardData.img;
+    cardPhoto.addEventListener('error', () => {
+      photoFrame.style.display = 'none';
+    });
+
+    // ==================== 2. HỆ THỐNG NHẠC MP3 + DỰ PHÒNG HỘP NHẠC ====================
+    const bgMusic = document.getElementById('bgMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    bgMusic.src = cardData.music;
+
+    let audioCtx = null;
+    let isMuted = false;
+    let melodyTimer = null;
+    let isPlayingMelody = false;
+    let usingCustomMp3 = false;
+    let customMp3Failed = false;
+
+    bgMusic.addEventListener('error', () => {
+      customMp3Failed = true;
+    });
+
+    const melodyNotes = [
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.1 },
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.1 },
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 523.25, d: 0.6 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 0.6 }, { f: 293.66, d: 1.1 },
+      { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.25 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.3 }
+    ];
+
+    function playBellNote(freq, duration) {
+      if (isMuted) return;
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const harmonic = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      harmonic.type = 'triangle';
+      harmonic.frequency.setValueAtTime(freq * 2, now);
+
+      const harmonicGain = audioCtx.createGain();
+      harmonicGain.gain.setValueAtTime(0.06, now);
+      harmonicGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.8);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration * 1.45);
+
+      osc.connect(gain);
+      harmonic.connect(harmonicGain);
+      harmonicGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      harmonic.start(now);
+      osc.stop(now + duration * 1.5);
+      harmonic.stop(now + duration * 1.5);
+    }
+
+    function startMusicBox() {
+      if (isPlayingMelody) return;
+      isPlayingMelody = true;
+      audioToggle.classList.add('playing');
+      let idx = 0;
+
+      function step() {
+        if (!isPlayingMelody) return;
+        const note = melodyNotes[idx];
+        playBellNote(note.f, note.d);
+        idx = (idx + 1) % melodyNotes.length;
+        const pause = idx === 0 ? 1400 : note.d * 780;
+        melodyTimer = setTimeout(step, pause);
+      }
+      step();
+    }
+
+    function startAudio() {
+      if (isMuted) return;
+      if (!customMp3Failed) {
+        bgMusic.volume = 0.85;
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              usingCustomMp3 = true;
+              audioToggle.classList.add('playing');
+            })
+            .catch(() => {
+              // Nếu không tìm thấy file MP3 hoặc lỗi phát, tự động chuyển sang hộp nhạc
+              usingCustomMp3 = false;
+              startMusicBox();
+            });
+          return;
+        }
+      }
+      startMusicBox();
+    }
+
+    audioToggle.addEventListener('click', () => {
+      isMuted = !isMuted;
+      audioToggle.textContent = isMuted ? '🔇' : '🔊';
+
+      if (isMuted) {
+        audioToggle.classList.remove('playing');
+        if (usingCustomMp3) bgMusic.pause();
+      } else {
+        audioToggle.classList.add('playing');
+        if (usingCustomMp3) {
+          bgMusic.play().catch(() => {});
+        } else if (!isPlayingMelody) {
+          startAudio();
+        }
+      }
+    });
+
+    // ==================== 3. NỀN SAO & PHÁO HOA CANVAS ====================
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+
+    let width = (bgCanvas.width = fxCanvas.width = window.innerWidth);
+    let height = (bgCanvas.height = fxCanvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = bgCanvas.width = fxCanvas.width = window.innerWidth;
+      height = bgCanvas.height = fxCanvas.height = window.innerHeight;
+    });
+
+    const stars = Array.from({ length: 85 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.8 + 0.4,
+      alpha: Math.random(),
+      speed: Math.random() * 0.015 + 0.005
+    }));
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, width, height);
+      for (const s of stars) {
+        s.alpha += s.speed;
+        if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
+        bgCtx.beginPath();
+        bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(255, 248, 220, ${s.alpha})`;
+        bgCtx.fill();
+      }
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    let particles = [];
+    const colors = ['#f6d365', '#fda085', '#ff6b8b', '#a5f3fc', '#fde047', '#f472b6', '#ffffff'];
+
+    function launchFirework(x, y, count = 65) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = Math.random() * 5.5 + 1.8;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: Math.random() * 3.2 + 1.5,
+          life: 1,
+          decay: Math.random() * 0.015 + 0.012,
+          gravity: 0.06
+        });
+      }
+    }
+
+    function celebrateSequence() {
+      launchFirework(width * 0.5, height * 0.35, 80);
+      setTimeout(() => launchFirework(width * 0.25, height * 0.42, 65), 350);
+      setTimeout(() => launchFirework(width * 0.75, height * 0.42, 65), 650);
+      setTimeout(() => launchFirework(width * 0.5, height * 0.25, 90), 1050);
+    }
+
+    function animateFx() {
+      fxCtx.clearRect(0, 0, width, height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.985;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        fxCtx.globalAlpha = p.life;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fillStyle = p.color;
+        fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(animateFx);
+    }
+    animateFx();
+
+    // ==================== 4. MỞ PHONG BÌ, CHẠM ẢNH & THỔI NẾN ====================
+    const envelopeWrapper = document.getElementById('envelopeWrapper');
+    const envelope = document.getElementById('envelope');
+    const cardContainer = document.getElementById('cardContainer');
+    let isOpened = false;
+
+    envelopeWrapper.addEventListener('click', () => {
+      if (isOpened) return;
+      isOpened = true;
+
+      envelope.classList.add('is-opening');
+      startAudio();
+
+      setTimeout(() => {
+        envelopeWrapper.classList.add('hidden');
+        cardContainer.classList.add('visible');
+        requestAnimationFrame(() => {
+          cardContainer.classList.add('active');
+        });
+        celebrateSequence();
+      }, 850);
+    });
+
+    // Chạm vào ảnh kỷ niệm sẽ bắn pháo hoa ngay vị trí chạm
+    photoFrame.addEventListener('click', (e) => {
+      launchFirework(e.clientX || width * 0.5, e.clientY || height * 0.35, 55);
+    });
+
+    // Thổi nến tương tác
+    const blowBtn = document.getElementById('blowBtn');
+    const cakeTrigger = document.getElementById('cakeTrigger');
+    let candlesOut = false;
+
+    function toggleCandles() {
+      const flames = document.querySelectorAll('.flame');
+      const smokes = document.querySelectorAll('.smoke');
+
+      if (!candlesOut) {
+        candlesOut = true;
+        flames.forEach(f => f.classList.add('out'));
+        smokes.forEach(s => {
+          s.classList.remove('rise');
+          void s.offsetWidth;
+          s.classList.add('rise');
+        });
+        blowBtn.textContent = '✨ Điều ước đã gửi lên bầu trời! ✨';
+        celebrateSequence();
+      } else {
+        celebrateSequence();
+      }
+    }
+
+    blowBtn.addEventListener('click', toggleCandles);
+    cakeTrigger.addEventListener('click', toggleCandles);
+  </script>
+</body>
+</html>
